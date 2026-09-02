@@ -1,62 +1,84 @@
-1. Objetivo
+**1. Objetivo**
 Validar que el sistema de préstamos funcione correctamente al registrar solicitudes, calcular el valor de las cuotas, registrar pagos y calcular el saldo pendiente. También se busca comprobar que el sistema valide correctamente los datos ingresados y cumpla las reglas de negocio establecidas.
 Las pruebas serán realizadas manualmente desde la terminal, verificando que para cada escenario el sistema muestre una confirmación cuando la operación sea correcta o un mensaje de error cuando los datos no sean válidos.
 ________________________________________
-2. Tipos de pruebas
+**2. Tipos de pruebas**
 Pruebas funcionales
 Permiten verificar que cada funcionalidad del sistema realice correctamente la operación para la cual fue desarrollada.
 Se aplican a:
-•	Registrar solicitud de préstamo.
-•	Registrar monto solicitado.
-•	Registrar número de cuotas.
-•	Calcular valor de cuota.
-•	Registrar pagos.
-•	Calcular saldo pendiente.
-Pruebas de validación de datos
+
+* •	Registrar solicitud de préstamo.
+* •	Registrar monto solicitado.
+* •	Registrar número de cuotas.
+* •	Calcular valor de cuota.
+* •	Registrar pagos.
+* •	Calcular saldo pendiente.
+**Pruebas de validación de datos**
+
 Permiten comprobar que el sistema no acepte datos vacíos, valores no numéricos, valores negativos o valores fuera de los rangos permitidos.
 Pruebas de error y escenarios negativos
 Permiten comprobar que el sistema controle situaciones incorrectas y muestre mensajes de error claros sin realizar operaciones inválidas.
 Pruebas de lógica de negocio
 Permiten comprobar que se cumplan las reglas principales del sistema:
-•	El monto debe ser mayor que 0.
-•	El número de cuotas debe estar entre 1 y 60.
-•	Un pago no puede ser superior al saldo pendiente.
-•	Un cliente no puede solicitar un nuevo préstamo si tiene un préstamo en mora.
+
+* •	El monto debe ser mayor que 0.
+* •	El número de cuotas debe estar entre 1 y 60.
+* •	Un pago no puede ser superior al saldo pendiente.
+* •	Un cliente no puede solicitar un nuevo préstamo si tiene un préstamo en mora.
 ________________________________________
-3. Casos de prueba
-CP-01 – Registrar solicitud con datos válidos
+**3. Casos de prueba**
+
+**CP-01 – Registrar solicitud con datos válidos**
+
 Tipo: Funcional / Exitoso
 Entrada:
-•	Cliente existente. 1038798848
-•	Monto: 5.000.000
-•	Cuotas: 24
-Resultado esperado:
+
+* •	Cliente existente. 1038798848
+* •	Monto: 5.000.000
+* •	Cuotas: 24
+
+**Resultado esperado:**
+
 El sistema debe registrar correctamente la solicitud y mostrar un mensaje de confirmación.
-Resultado:  
+
+**Resultado:  **
+
 <img width="921" height="489" alt="image" src="https://github.com/user-attachments/assets/725df3a5-570f-415c-b2cf-0f337a323818" />
 
 ________________________________________
-CP-02 – Registrar solicitud con monto igual a cero
+**CP-02 – Registrar solicitud con monto igual a cero**
+
 Tipo: Validación / Fallido
+
 Entrada:
-•	Cliente existente.
-•	Monto: 0
-•	Cuotas: 24
-Resultado esperado:
+* •	Cliente existente.
+* •	Monto: 0
+* •	Cuotas: 24
+
+**Resultado esperado:**
+
 El sistema debe rechazar la solicitud y mostrar un mensaje indicando que el monto debe ser mayor que 0.
-Resultado:  
+
+**Resultado:  **
+
 <img width="921" height="489" alt="image" src="https://github.com/user-attachments/assets/de269de1-dafc-4176-8497-08150289e9f4" />
 
 ________________________________________
-CP-03 – Registrar solicitud con monto negativo
+**CP-03 – Registrar solicitud con monto negativo**
+
 Tipo: Validación / Fallido
+
 Entrada:
-•	Cliente existente.
-•	Monto: -500.000
-•	Cuotas: 24
-Resultado esperado:
+
+* •	Cliente existente.
+* •	Monto: -500.000
+* •	Cuotas: 24
+
+**Resultado esperado:**
+
 El sistema debe rechazar la solicitud y mostrar un mensaje de error indicando que el monto debe ser mayor que 0.
-Resultado:  
+
+**Resultado:  **
 <img width="921" height="489" alt="image" src="https://github.com/user-attachments/assets/58648185-567a-4a74-a552-0407ed21a411" />
 
 ________________________________________
